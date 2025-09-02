@@ -1,0 +1,97 @@
+@use "../abstract/breakpoints" as *;
+@use "../abstract/colors" as *;
+@use "../abstract/fonts" as *;
+@use "../abstract/functions" as *;
+@use "../abstract/mixins" as *;
+
+.about-us{
+  &__body{
+    max-width: 28rem;
+  }
+}
+
+
+.our-mission{
+  &__card{
+    max-width: 22rem;
+  }
+}
+
+.timeline-container{
+  @include breakpoint-xxl{
+    max-width: 85rem;
+    margin-inline:auto;
+  }
+  @include breakpoint-xxxl{
+    max-width: 80rem;
+    margin-inline:auto;
+  }
+}
+
+.timeline-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: rem(80);
+  opacity: 0; 
+  transform: translateY(50px);
+}
+
+.timeline-year{
+  font-size: rem(14);
+  line-height: 1.15;
+  margin-bottom: rem(10);
+}
+
+.timeline-content {
+  max-width: rem(500);
+  position: relative;
+  @include breakpoint-md{
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -52px;
+      @include dimensions(rem(26), rem(26));
+      @include radius(50%);
+      border: 2px solid $clr-black;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      top: 24px;
+      left: -40px;
+      width: 1px;
+      height: calc(100% - 20px);
+      background-color: $clr-black;
+    }
+  }
+  .last{
+    &::after{
+      content:none;
+      display: none;
+    }
+  }
+}
+
+
+/* Responsive */
+@media(max-width: em(768)) {
+  .timeline-item {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .timeline-content {
+    margin: rem(28) 0 0 0;
+    padding-inline:em(24);
+    &::before {
+      left: 0;
+      margin: auto;
+      right: 0;
+    }
+    &::after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+}

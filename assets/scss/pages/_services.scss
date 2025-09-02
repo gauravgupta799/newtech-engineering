@@ -1,0 +1,205 @@
+@use "../abstract/breakpoints" as *;
+@use "../abstract/colors" as *;
+@use "../abstract/fonts" as *;
+@use "../abstract/functions" as *;
+@use "../abstract/mixins" as *;
+
+
+.whats-included{
+    &__title{
+        font-size: rem(16);
+        line-height: 1.25;
+        color:$clr-gray;
+        padding-inline:em(32);
+        padding-bottom: em(16);
+    }
+    &__list{
+        li{
+            display: flex;
+            align-items: center;
+            gap:rem(20);
+            padding-block:em(16);
+            @include breakpoint-lg{
+                gap:rem(24);
+            }
+            @include breakpoint-xl{
+                gap:rem(28);
+            }
+            @include breakpoint-xxl{
+                gap:rem(32);
+            }
+            &:first-child{
+                border-top:1px solid $clr-gray;
+            }
+            &:not(:last-child){
+                border-bottom: 1px solid $clr-gray;
+            }
+            span{
+                font-size: rem(18);
+                line-height: 1.5;
+                font-family: $ff-tertiary;
+                @include breakpoint-lg{
+                    font-size: rem(20);
+                }
+            }
+            .square{
+                width: 10px;
+                height: 10px;
+                background: $clr-secondary;
+
+            }
+        }
+    }
+    &__wrapper{
+        max-width: 35rem;
+    }
+}
+
+
+
+.process-steps {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    // flex-wrap: wrap;
+    row-gap:rem(48);
+    flex-direction: column;
+    @include breakpoint-sm{
+        flex-direction: row;
+        column-gap: rem(32);
+    }
+    @include breakpoint-md{
+        column-gap: rem(48);
+    }
+    @include breakpoint-lg{
+        column-gap: rem(64);
+    }
+    @include breakpoint-xl{
+        column-gap: rem(72);
+    }
+    @include breakpoint-xxl{
+        column-gap: rem(80);
+    }
+}
+
+.process-line,
+.process-line-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #C8C8C8;
+    z-index: 1;
+    transition: width 0.5s ease;
+    margin-top: rem(54);
+    display: none;
+    @include breakpoint-sm{
+       display: flex;
+    }
+    @include breakpoint-md{
+        margin-top: rem(48);
+    }
+    @include breakpoint-lg{
+        margin-top: rem(52);
+    }
+    @include breakpoint-xl{
+        margin-top: rem(60);
+    }
+    @include breakpoint-xxl{
+        margin-top: rem(64);
+    }
+    @include breakpoint-xxxl{
+        margin-top: rem(68);
+    }
+}
+
+.process-line {
+    right: 0;
+    z-index: 1;
+    // width: calc(100% - 24%);
+    width: 100%;
+}
+
+.process-line-fill {
+    background:$clr-secondary;
+    width: 0%;
+    z-index: 2;
+}
+
+.process-step {
+    position: relative;
+    // flex: 1 1 20%;
+    flex:1;
+    z-index: 3;
+    margin-inline:auto;
+    text-align: center;
+    flex-direction: column;
+    gap:rem(48);
+    @include breakpoint-md{
+        gap: rem(32);
+        flex-direction: row;
+        text-align: left;
+        margin-inline: unset;
+    }
+    &__content{
+        margin-top:rem(20);
+        max-width: 18rem;
+        @include breakpoint-sm{
+            margin-top:rem(24);
+        }
+        @include breakpoint-md{
+            margin-top:rem(28);
+        }
+        @include breakpoint-lg{
+            margin-top:rem(32);
+        }
+    }
+
+    .number {
+        font-size: rem(28);
+        line-height: 1.2;
+        font-family: $ff-primary;
+        color: $clr-primary;
+        @include breakpoint-md{
+            font-size: rem(32);
+        }
+        @include breakpoint-lg{
+            font-size: rem(36);
+        }
+        @include breakpoint-xl{
+            font-size: rem(40);
+        }
+        @include breakpoint-xxl{
+            font-size: rem(44);
+        }
+        @include breakpoint-xxxl{
+            font-size: rem(48);
+        }
+    }
+    .square {
+        @include dimensions(rem(18), rem(18));
+        background: $clr-secondary;
+        margin-inline:auto;
+        @include breakpoint-md{
+            @include dimensions(rem(20), rem(20));
+             margin-inline: unset;
+        }
+        @include breakpoint-lg{
+             @include dimensions(rem(22), rem(22));
+        }
+        @include breakpoint-xl{
+            @include dimensions(rem(24), rem(24));
+        }
+    }
+
+    &--last{
+        background-color: $clr-white;
+    }
+
+    &.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

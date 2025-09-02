@@ -1,0 +1,46 @@
+// ============= Cabinet-Grotesk Regular ===========
+@font-face{
+    font-family:"CabinetGrotesk-Regular";
+    src:url("../assets/fonts/CabinetGrotesk-Regular.woff2") format("woff2"),
+        url("../assets/fonts/CabinetGrotesk-Regular.woff") format("woff"),
+        url("../assets/fonts/CabinetGrotesk-Regular.ttf") format("truetype"),
+        url("../assets/fonts/CabinetGrotesk-Regular.eot?#iefix") format("embedded-opentype"),
+        url("../assets/fonts/CabinetGrotesk-Regular.svg#CabinetGrotesk-Regular") format("svg");
+    font-weight: 400;
+    font-style: normal;  
+    font-display: swap; 
+}
+
+
+// ============= Cabinet-Grotesk Medium ===========
+@font-face{
+    font-family:"CabinetGrotesk-Medium";
+    src:url("../assets/fonts/CabinetGrotesk-Medium.woff2") format("woff2"),
+        url("../assets/fonts/CabinetGrotesk-Medium.woff") format("woff"),
+        url("../assets/fonts/CabinetGrotesk-Medium.eot?#iefix") format("embedded-opentype"),
+        url("../assets/fonts/CabinetGrotesk-Medium.ttf") format("truetype"),
+        url("../assets/fonts/CabinetGrotesk-Medium.svg#CabinetGrotesk-Medium") format("svg");
+    font-weight: 500;
+    font-style: normal;  
+    font-display: swap;
+}
+
+
+// ============= CabinetGrotesk Bold ===========
+@font-face{
+    font-family:"CabinetGrotesk-Bold";
+    src:url("../assets/fonts/CabinetGrotesk-Bold.woff2") format("woff2"),
+        url("../assets/fonts/CabinetGrotesk-Bold.woff") format("woff"),
+        url("../assets/fonts/CabinetGrotesk-Bold.eot?#iefix") format("embedded-opentype"),
+        url("../assets/fonts/CabinetGrotesk-Bold.ttf") format("truetype"),
+        url("../assets/fonts/CabinetGrotesk-Bold.svg#CabinetGrotesk-Bold") format("svg");
+    font-weight: 700;
+    font-style: normal;  
+    font-display: swap;
+}
+
+
+
+$ff-primary:"CabinetGrotesk-Bold", sans-serif;
+$ff-secondary:"CabinetGrotesk-Regular", sans-serif;
+$ff-tertiary:"CabinetGrotesk-Medium", sans-serif;

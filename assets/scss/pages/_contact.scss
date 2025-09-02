@@ -1,0 +1,117 @@
+@use "../abstract/breakpoints" as *;
+@use "../abstract/colors" as *;
+@use "../abstract/fonts" as *;
+@use "../abstract/functions" as *;
+@use "../abstract/mixins" as *;
+
+
+// .location{
+//     &__card{
+//         padding-bottom:em(64);
+//         border-bottom:1px solid $clr-gray;
+//         @include breakpoint-sm{
+//             border-bottom: none; 
+//             padding-bottom:0;         
+//         }
+//         &--first{
+//             @include breakpoint-sm{
+//                 border-right:1px solid  $clr-gray;
+//             }
+//         }
+//     }
+
+//     .info-title{
+//         font-size: rem(20);
+//         line-height: 1.2;
+//         font-family: $ff-primary;
+//         color:$clr-quartery;
+//         margin-bottom:rem(16);
+//     }
+
+//     .info-text{
+//             @include transition(all, 0.25s, ease);
+//             text-decoration: underline;
+//             text-decoration-color: $clr-primary;
+//             &:hover{
+//             text-decoration: underline;
+//             text-decoration-color: $clr-secondary;
+//             -moz-text-decoration-color: $clr-secondary;
+//         }
+//     }
+// }
+
+// .cta-link{
+//     color:$clr-white;
+//     text-decoration: underline;
+//     text-decoration-color: $clr-white;
+//     -moz-text-decoration-color: $clr-white;
+//     text-align: center;
+//     @include center("flex");
+//     flex-direction: column;
+//     span{
+//         @include transition(color, 0.25s, ease);
+//     }
+//     // &:hover{
+//     //     text-decoration-color: $clr-secondary;
+//     //     -moz-text-decoration-color: $clr-secondary;
+//     //     span{
+//     //         color:$clr-secondary;
+//     //     }
+//     // }
+// }
+
+// .info-text,
+// .cta-link{
+//     &:hover{
+//         text-decoration-color: $clr-secondary;
+//         -moz-text-decoration-color: $clr-secondary;
+//         color:$clr-secondary;
+//         span{
+//             color:$clr-secondary;
+//         }
+//     } 
+// }
+
+
+.contact-list{
+    list-style: square;
+    padding-left: rem(24);
+    &__item{
+        padding-block:em(20) em(12);
+        &::marker{
+            color:$clr-secondary;
+            font-size: rem(24);
+        }
+    }
+    .divider{
+        width:min(98%,  32rem) !important;
+    }
+    .social__list{
+        display: flex;
+        align-items: center;
+        gap:rem(20);
+        font-family: $ff-tertiary;
+    }
+    .contact-link, .social-link{
+        font-size: rem(18);
+        line-height: 1.5;
+        font-family: $ff-tertiary;
+        @include transition(all, 0.3s, ease);
+        cursor: pointer;
+        &:hover{
+            color:$clr-secondary;
+            letter-spacing:0.1px;
+        }
+    }
+}
+
+.locate-on-map{
+    font-size: rem(16);
+    line-height: 1.125;
+    color:$clr-secondary;
+    @include transition(all, 0.35s, ease);
+    &:hover{
+        color:$clr-primary;
+        letter-spacing:0.1px;
+    }
+}

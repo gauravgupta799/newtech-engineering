@@ -1,0 +1,99 @@
+@use "../abstract/breakpoints" as *;
+@use "../abstract/colors" as *;
+@use "../abstract/fonts" as *;
+@use "../abstract/functions" as *;
+@use "../abstract/mixins" as *;
+
+
+.footer-link-hover{
+    @include transition(color, 0.35s, ease);
+    @include transition(letter-spacing, 0.35s, ease);
+    &:hover{
+        color:$clr-secondary;
+        letter-spacing: 0.12px;
+        cursor: pointer;
+    }
+}
+
+.footer{
+    background-color: $clr-primary;
+    &__row{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        // gap: 1em;
+        row-gap: rem(64);
+        @include breakpoint-md{
+           grid-template-columns: repeat(3, 1fr);
+           column-gap:rem(80);
+        }
+        @include breakpoint-lg{
+           grid-template-columns: repeat(4, 1fr);
+        }
+        @include breakpoint-xl{
+            grid-template-columns: repeat(auto-fit, minmax(rem(80), 1fr));
+            column-gap:rem(32);
+        }
+    }
+    &__title{
+        font-size: rem(14);
+        line-height: 2;
+        font-family: $ff-secondary;
+        color:$clr-white;
+        text-transform: capitalize;
+        opacity: 0.5;
+    }
+    &__list{
+        list-style: none;
+    }
+    &__link{
+        color:$clr-white;
+        font-size: rem(16);
+        line-height: 2;
+        font-family: $ff-secondary;
+        @extend .footer-link-hover;
+    }
+    &__bottom{
+        padding-block:em(32);
+    }
+    &__bottom-row{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap:rem(10);
+        @include breakpoint-sm{
+            gap:rem(14);
+        }
+        p{
+            font-size: rem(16);
+            margin-top: 0;
+        }
+    }
+
+    .social__link{
+        font-size: rem(16);
+    }
+}
+
+@media only screen and (min-width:em(1400)){
+    .footer__row{
+        column-gap:rem(16);
+    }
+}
+
+.footer-link{
+    @extend .footer-link-hover;
+}
+
+
+a[href="https://yourhustler.com"]{
+    text-decoration: underline;
+    text-decoration-color: $clr-white;
+    -moz-text-decoration-color: $clr-white;
+    @include transition(all, 0.25s, ease);
+    &:hover{
+        color:$clr-secondary;
+        text-decoration-color: $clr-secondary;
+        -moz-text-decoration-color: $clr-secondary;
+    }
+}
